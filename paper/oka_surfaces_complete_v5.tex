@@ -77,12 +77,14 @@ We complete the Oka classification of all compact complex surfaces, minimal and 
 \item \textbf{2026-12-17, 21:02 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25344808}{doi:10.5281/zenodo.25344808}
 \item \textbf{2026-12-20, 12:55 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25450856}{doi:10.5281/zenodo.25450856} $\cdot$ \href{https://github.com/david44hello/paper_oka-surfaces-complete/tree/v3}{GitHub v3}
 \item \textbf{2026-12-23, 10:55 UTC} --- v4: \href{https://doi.org/10.5281/zenodo.25561990}{doi:10.5281/zenodo.25561990} $\cdot$ \href{https://github.com/david44hello/paper_oka-surfaces-complete/tree/v4}{GitHub v4}
+\item \textbf{2026-12-23, 22:20 UTC} --- v5: \href{https://doi.org/10.5281/zenodo.25582435}{doi:10.5281/zenodo.25582435} $\cdot$ \href{https://github.com/david44hello/paper_oka-surfaces-complete/tree/v5}{GitHub v5}
 \end{itemize}}
 \footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_oka-surfaces-complete/tree/v2.01/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32; registered on Palomar at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-18-000049&version=1} ). The one checked statement (the concave lattice-barrier strengthening of~Lemma~5.3 apart from compactness on an elliptic curve, proving barrier sufficiency and support necessity in any additive abelian group with a translation-invariant metric, finite move set, and positive margin, minimal-support existence when every move has infinite additive order, and sharp local and global equivalences when the metric is nondiscrete) is proved unconditionally using only Lean's three standard axioms. Compactness on a compact elliptic curve, the K3 sewing construction, the Stein-fibration arguments, and the unconditional Oka surface classification statements of~Theorems~1--4 are not formalized as stated.}
 }
 \setcounter{footnote}{2}
 
 \maketitle
+\thispagestyle{empty}
 
 \section{Introduction and Main Results}\label{sec:intro}
 
@@ -92,160 +94,62 @@ The classification of compact Oka complex surfaces has stood as a central test c
 
 \begin{figure}[t!]
 \centering
-\begin{tikzpicture}[font=\scriptsize, >=Stealth, scale=0.90, transform shape]
-  \definecolor{newdark}{RGB}{18,104,58}
-  \definecolor{priorpale}{RGB}{198,234,208}
-  \definecolor{opengray}{RGB}{236,239,244}
-  \definecolor{nonred}{RGB}{172,30,30}
-  \definecolor{newred}{RGB}{152,18,26}
-  \definecolor{softred}{RGB}{252,228,228}
-  \definecolor{slatehdr}{RGB}{66,78,94}
-
-  \node[anchor=center, font=\footnotesize\bfseries] at (8.08, 7.62) {(a) Complete Oka classification of compact complex surfaces: BEFORE vs.\ AFTER this paper};
-
-  \fill[priorpale] (0.15, 7.01) rectangle (0.51, 7.27); \draw[newdark!65] (0.15, 7.01) rectangle (0.51, 7.27);
-  \node[anchor=west, font=\fontsize{5.9}{6.7}\selectfont] at (0.58, 7.14) {Prior: Oka};
-
-  \fill[softred] (2.35, 7.01) rectangle (2.71, 7.27); \fill[pattern=north east lines, pattern color=nonred!48] (2.35, 7.01) rectangle (2.71, 7.27); \draw[nonred!75] (2.35, 7.01) rectangle (2.71, 7.27);
-  \node[anchor=west, font=\fontsize{5.9}{6.7}\selectfont] at (2.78, 7.14) {Prior: Not Oka};
-
-  \fill[opengray] (5.05, 6.99) rectangle (5.43, 7.29); \draw[black!65, dashed, thick] (5.05, 6.99) rectangle (5.43, 7.29);
-  \node[anchor=center, font=\fontsize{6.2}{6.6}\selectfont\bfseries, text=black!85] at (5.24, 7.14) {?};
-  \node[anchor=west, font=\fontsize{5.9}{6.7}\selectfont\bfseries, text=black!80] at (5.50, 7.14) {OPEN (Unknown)};
-
-  \fill[newdark] (8.45, 7.01) rectangle (8.81, 7.27); \draw[newdark, thick] (8.45, 7.01) rectangle (8.81, 7.27);
-  \node[anchor=west, font=\fontsize{5.9}{6.7}\selectfont\bfseries, text=newdark] at (8.88, 7.14) {NEW: Oka (Solved)};
-
-  \fill[white] (11.90, 7.01) rectangle (12.26, 7.27); \draw[newred, line width=1.6pt] (11.90, 7.01) rectangle (12.26, 7.27);
-  \node[anchor=west, font=\fontsize{5.9}{6.7}\selectfont\bfseries, text=newred] at (12.33, 7.14) {NEW: Never Oka / Oka-$1$};
-
-  \node[align=center, font=\fontsize{6.2}{7.0}\selectfont\bfseries] at (3.22, 6.48) {Rational \& Ruled\\($\kappa = -\infty$, K\"ahler)};
-  \node[align=center, font=\fontsize{6.2}{7.0}\selectfont\bfseries] at (6.10, 6.48) {Class VII\\($\kappa = -\infty$, non-K\"ahler)};
-  \node[align=center, font=\fontsize{6.2}{7.0}\selectfont\bfseries] at (8.98, 6.48) {K3, Tori \& $\kappa = 0$\\(Enriques, Kodaira)};
-  \node[align=center, font=\fontsize{6.2}{7.0}\selectfont\bfseries] at (11.86, 6.48) {Elliptic Surfaces\\($\kappa = 1$)};
-  \node[align=center, font=\fontsize{6.2}{7.0}\selectfont\bfseries] at (14.74, 6.48) {General Type\\($\kappa = 2$, proj.)};
-
-  \fill[slatehdr] (0.05, 5.72) rectangle (16.11, 6.06);
-  \node[anchor=center, font=\fontsize{6.2}{7.0}\selectfont\bfseries, text=white] at (8.08, 5.89) {BEFORE THIS PAPER \quad---\quad Five major open gaps (?) across punctures, blow-ups, Dolgachev bases, and Oka-$1$};
-
-  \node[anchor=east, align=right, font=\fontsize{5.9}{6.7}\selectfont\bfseries, text=slatehdr] at (1.76, 5.20) {Minimal\\surfaces $S_0$};
-
-  \fill[priorpale] (1.85, 4.78) rectangle (4.59, 5.62); \draw[newdark!65] (1.85, 4.78) rectangle (4.59, 5.62);
-  \node[align=center, font=\fontsize{5.7}{6.6}\selectfont, text=newdark!85!black] at (3.22, 5.20) {Known: Oka iff\\$g(C) \le 1$~\cite{FL14}};
-
-  \fill[priorpale] (4.73, 5.20) rectangle (7.47, 5.62); \draw[newdark!65] (4.73, 5.20) rectangle (7.47, 5.62);
-  \node[align=center, font=\fontsize{5.3}{6.0}\selectfont, text=newdark!85!black] at (6.10, 5.41) {Hopf/Enoki: Oka~\cite{FL14,GSS26}};
-  \fill[softred] (4.73, 4.78) rectangle (7.47, 5.20); \fill[pattern=north east lines, pattern color=nonred!42] (4.73, 4.78) rectangle (7.47, 5.20); \draw[nonred!75] (4.73, 4.78) rectangle (7.47, 5.20);
-  \node[align=center, font=\fontsize{5.3}{6.0}\selectfont, text=nonred!85!black, fill=softred, fill opacity=0.75, text opacity=1, inner sep=0.8pt] at (6.10, 4.99) {Inoue/Kato: No~\cite{AF25}};
-
-  \fill[priorpale] (7.61, 4.78) rectangle (10.35, 5.62); \draw[newdark!65] (7.61, 4.78) rectangle (10.35, 5.62);
-  \node[align=center, font=\fontsize{5.7}{6.6}\selectfont, text=newdark!85!black] at (8.98, 5.20) {Known: All minimal\\Oka~\cite{K3Oka26}};
-
-  \fill[priorpale] (10.49, 5.20) rectangle (13.23, 5.62); \draw[newdark!65] (10.49, 5.20) rectangle (13.23, 5.62);
-  \node[align=center, font=\fontsize{5.3}{6.0}\selectfont, text=newdark!85!black] at (11.86, 5.41) {$\chi_{\mathrm{orb}} \ge 0$: Oka~\cite{AF25,ADGWX26a}};
-  \fill[softred] (10.49, 4.78) rectangle (13.23, 5.20); \fill[pattern=north east lines, pattern color=nonred!42] (10.49, 4.78) rectangle (13.23, 5.20); \draw[nonred!75] (10.49, 4.78) rectangle (13.23, 5.20);
-  \node[align=center, font=\fontsize{5.3}{6.0}\selectfont, text=nonred!85!black, fill=softred, fill opacity=0.75, text opacity=1, inner sep=0.8pt] at (11.86, 4.99) {$\chi_{\mathrm{orb}} < 0$: Not Oka~\cite{Cam04}};
-
-  \fill[softred] (13.37, 4.78) rectangle (16.11, 5.62); \fill[pattern=north east lines, pattern color=nonred!42] (13.37, 4.78) rectangle (16.11, 5.62); \draw[nonred!75] (13.37, 4.78) rectangle (16.11, 5.62);
-  \node[align=center, font=\fontsize{5.6}{6.5}\selectfont, text=nonred!85!black, fill=softred, fill opacity=0.78, text opacity=1, inner sep=1.2pt] at (14.74, 5.20) {Known: Not Oka~\cite{FL14}\\(general type)};
-
-  \node[anchor=east, align=right, font=\fontsize{5.9}{6.7}\selectfont\bfseries, text=slatehdr] at (1.76, 4.24) {Punctures $S \setminus F$,\\blow-ups \&\\Oka-$1$};
-
-  \fill[opengray] (1.85, 3.80) rectangle (4.59, 4.68); \draw[black!60, dashed, thick] (1.85, 3.80) rectangle (4.59, 4.68);
-  \node[align=center, font=\fontsize{5.7}{6.4}\selectfont\bfseries, text=black!85] at (3.22, 4.24) {? OPEN\\\normalfont\fontsize{5.2}{5.9}\selectfont Elliptic-ruled\\[-1pt]\normalfont\fontsize{5.2}{5.9}\selectfont blow-ups};
-
-  \fill[opengray] (4.73, 3.80) rectangle (7.47, 4.68); \draw[black!60, dashed, thick] (4.73, 3.80) rectangle (7.47, 4.68);
-  \node[align=center, font=\fontsize{5.7}{6.4}\selectfont\bfseries, text=black!85] at (6.10, 4.24) {? OPEN\\\normalfont\fontsize{5.2}{5.9}\selectfont Enoki $S \setminus F$\\[-1pt]\normalfont\fontsize{5.2}{5.9}\selectfont (Hopf~\cite{Kus19})};
-
-  \fill[opengray] (7.61, 3.80) rectangle (10.35, 4.68); \draw[black!60, dashed, thick] (7.61, 3.80) rectangle (10.35, 4.68);
-  \node[align=center, font=\fontsize{5.7}{6.4}\selectfont\bfseries, text=black!85] at (8.98, 4.24) {? OPEN\\\normalfont\fontsize{5.2}{5.9}\selectfont K3, Enriques \&\\[-1pt]\normalfont\fontsize{5.2}{5.9}\selectfont Kodaira $S \setminus F$};
-
-  \fill[opengray] (10.49, 3.80) rectangle (13.23, 4.68); \draw[black!60, dashed, thick] (10.49, 3.80) rectangle (13.23, 4.68);
-  \node[align=center, font=\fontsize{5.7}{6.4}\selectfont\bfseries, text=black!85] at (11.86, 4.24) {? OPEN\\\normalfont\fontsize{5.2}{5.9}\selectfont Dolgachev \&\\[-1pt]\normalfont\fontsize{5.2}{5.9}\selectfont all $S \setminus F$};
-
-  \fill[opengray] (13.37, 3.80) rectangle (16.11, 4.68); \draw[black!60, dashed, thick] (13.37, 3.80) rectangle (16.11, 4.68);
-  \node[align=center, font=\fontsize{5.7}{6.4}\selectfont\bfseries, text=black!85] at (14.74, 4.24) {? OPEN\\\normalfont\fontsize{5.2}{5.9}\selectfont Can $\kappa = 2$\\[-1pt]\normalfont\fontsize{5.2}{5.9}\selectfont be Oka-$1$?~\cite{AF25}};
-
-  \draw[newdark, line width=2.2pt, ->] (4.35, 3.72) -- (4.35, 3.24);
-  \node[anchor=west, font=\fontsize{6.2}{7.0}\selectfont\bfseries, text=newdark] at (4.60, 3.48) {THIS PAPER (Theorems~\ref*{thm:1}--\ref*{thm:4} \& Prop.~\ref*{prop:gen-type}): Every ? settled---zero open cases left};
-
-  \fill[newdark] (0.05, 2.82) rectangle (16.11, 3.16);
-  \node[anchor=center, font=\fontsize{6.2}{7.0}\selectfont\bfseries, text=white] at (8.08, 2.99) {AFTER THIS PAPER \quad---\quad 100\% Classified Across Every Minimal, Punctured \& Blown-Up Surface (Zero ? Left)};
-
-  \node[anchor=east, align=right, font=\fontsize{5.9}{6.7}\selectfont\bfseries, text=newdark] at (1.76, 1.91) {All minimal,\\punctures $S \setminus F$\\\& blow-ups};
-
-  \fill[newdark] (1.85, 1.90) rectangle (4.59, 2.72); \draw[newdark, very thick] (1.85, 1.90) rectangle (4.59, 2.72);
-  \node[align=center, font=\fontsize{5.5}{6.4}\selectfont\bfseries, text=white] at (3.22, 2.31) {NEW: $g(C) \le 1$ OKA\\All $S \setminus F$ \& blow-ups\\(Props.~\ref*{prop:rational}--\ref*{prop:ell-ruled})};
-  \fill[white] (1.85, 1.10) rectangle (4.59, 1.82); \draw[newred, line width=1.6pt] (1.85, 1.10) rectangle (4.59, 1.82);
-  \node[align=center, font=\fontsize{4.9}{5.8}\selectfont\bfseries, text=newred] at (3.22, 1.46) {$g(C) \ge 2$: NEVER\\Oka / Oka-$1$ (Thm.~\ref*{thm:3})};
-
-  \fill[newdark] (4.73, 1.90) rectangle (7.47, 2.72); \draw[newdark, very thick] (4.73, 1.90) rectangle (7.47, 2.72);
-  \node[align=center, font=\fontsize{5.4}{6.3}\selectfont\bfseries, text=white] at (6.10, 2.31) {NEW: Enoki $S \setminus F$\\\& blow-ups OKA\\(Props.~\ref*{prop:hopf}--\ref*{prop:enoki}; Hopf)};
-  \fill[white] (4.73, 1.10) rectangle (7.47, 1.82); \draw[newred, line width=1.6pt] (4.73, 1.10) rectangle (7.47, 1.82);
-  \node[align=center, font=\fontsize{4.9}{5.8}\selectfont\bfseries, text=newred] at (6.10, 1.46) {Inoue/Kato: NEVER\\Oka / Oka-$1$ (Thm.~\ref*{thm:3})};
-
-  \fill[newdark] (7.61, 1.10) rectangle (10.35, 2.72); \draw[newdark, very thick] (7.61, 1.10) rectangle (10.35, 2.72);
-  \node[align=center, font=\fontsize{5.6}{6.5}\selectfont\bfseries, text=white] at (8.98, 1.91) {NEW: ALL OKA!\\[2pt]K3, Enriques, Kodaira,\\tori \& bielliptic\\(all $S \setminus F$ \& blow-ups)\\[2pt]\fontsize{4.7}{5.5}\selectfont Props.~\ref*{prop:torus}--\ref*{prop:kodaira}, Thm.~\ref*{thm:k3-puncture}};
-
-  \fill[newdark] (10.49, 1.90) rectangle (13.23, 2.72); \draw[newdark, very thick] (10.49, 1.90) rectangle (13.23, 2.72);
-  \node[align=center, font=\fontsize{5.5}{6.4}\selectfont\bfseries, text=white] at (11.86, 2.31) {NEW: $\chi_{\mathrm{orb}} \ge 0$ OKA\\All $S \setminus F$, good \& bad\\(Thm.~\ref*{thm:1}; Dolgachev)};
-  \fill[white] (10.49, 1.10) rectangle (13.23, 1.82); \draw[newred, line width=1.6pt] (10.49, 1.10) rectangle (13.23, 1.82);
-  \node[align=center, font=\fontsize{4.9}{5.8}\selectfont\bfseries, text=newred] at (11.86, 1.46) {$\chi_{\mathrm{orb}} < 0$: NEVER\\Oka / Oka-$1$ (Lem.~\ref*{lem:hyperbolic-elliptic})};
-
-  \fill[white] (13.37, 1.10) rectangle (16.11, 2.72); \draw[newred, line width=1.6pt] (13.37, 1.10) rectangle (16.11, 2.72);
-  \node[align=center, font=\fontsize{5.5}{6.4}\selectfont\bfseries, text=newred] at (14.74, 1.91) {Never Oka \&\\NEW: NEVER OKA-$1$\\[2pt]Ruled out in ALL\\$\dim \ge 1$ via jet diff.\\[2pt]\fontsize{5.0}{5.8}\selectfont (Prop.~\ref*{prop:gen-type}, Thm.~\ref*{thm:4})};
-
-  \fill[priorpale] (0.05, 0.30) rectangle (16.11, 0.94); \draw[newdark, very thick] (0.05, 0.30) rectangle (16.11, 0.94);
-  \node[align=center, font=\fontsize{5.5}{6.4}\selectfont\bfseries, text=newdark!90!black] at (8.08, 0.62) {Global Results (Thms.~\ref*{thm:2}--\ref*{thm:4}): \enspace Bimeromorphic invariance \enspace $\bullet$ \enspace Oka $\Leftrightarrow$ Oka-$1$ (all surfaces) \enspace $\bullet$ \enspace K\"ahler: Oka $\Leftrightarrow$ Special $\Leftrightarrow$ Diff.-invariant};
-\end{tikzpicture}
-
-\vspace{0.30cm}
-
-\begin{tikzpicture}[font=\scriptsize, >=Stealth]
-  \definecolor{newdark}{RGB}{18,104,58}
-  \definecolor{priorpale}{RGB}{198,234,208}
-  \definecolor{inkblue}{RGB}{24,78,150}
-  \definecolor{nonred}{RGB}{182,36,36}
-  \definecolor{softred}{RGB}{252,226,226}
-
+\begin{tikzpicture}[font=\scriptsize, >=Stealth, trim axis left, trim axis right]
+  \definecolor{newgreen}{HTML}{15803D}\definecolor{newfill}{HTML}{86EFAC}
+  \definecolor{priorgreen}{HTML}{059669}\definecolor{priorfill}{HTML}{D1FAE5}
+  \definecolor{excluded}{HTML}{DC2626}\definecolor{excludedfill}{HTML}{FEE2E2}
+  \definecolor{openfill}{HTML}{E2E8F0}\definecolor{openedge}{HTML}{64748B}\definecolor{openink}{HTML}{4B5563}
+  \definecolor{bordercurve}{HTML}{1D4ED8}
   \begin{axis}[
-    width=0.86\textwidth,
-    height=5.3cm,
-    title style={font=\footnotesize\bfseries, align=center, yshift=5pt},
-    title={(b) Concave lattice barrier on the K3 double curve $E$ (Lemma~\ref{lem:barrier}): $r(i, j) = R - i^2 - j^2$ ($R = 10$)},
-    xlabel={Lattice shift coordinate $i$ along ruling step $u \in E$ (fixed $j = 0$ slice through coset center $q_0$)},
-    ylabel={Hole radius factor $r(i, 0)$},
-    xmin=-2.55, xmax=2.55,
-    ymin=1.6, ymax=12.8,
-    xtick={-2, -1, 0, 1, 2},
-    xticklabels={$q_0-2u$, $q_0-u$, $q_0$, $q_0+u$, $q_0+2u$},
-    ytick={2, 4, 6, 8, 10, 12},
-    grid=both,
-    grid style={black!10, thin},
-    axis lines=left,
-    legend style={at={(0.50, 0.03)}, anchor=south, font=\fontsize{5.9}{6.8}\selectfont, fill=white, draw=black!30, inner sep=2.2pt},
-    legend cell align=left,
+    width=0.92\textwidth, height=5.3cm,
+    title style={font=\footnotesize\bfseries, text=black, yshift=-3pt},
+    title={(a) Known before: $S$ is Oka (pale dots). Points removed or blown up: open in general (gray)},
+    xlabel={},
+    ylabel={multiplicity $q$},
+    xmin=1.55, xmax=12.45, ymin=1.55, ymax=7.45,
+    xtick={2,...,12}, ytick={2,...,7},
+    axis lines=left, axis on top, clip=true,
   ]
-    \addplot[inkblue, very thick, domain=-2.2:2.2, samples=80] {10 - x^2};
-    \addlegendentry{Hole radius $r(q_0 + iu) = R - i^2$}
-
-    \addplot[nonred, thick, dashed, domain=-2.2:2.2, samples=80] {10.5 - x^2};
-    \addlegendentry{Padded exclusion $r(q) + 1/2$}
-
-    \addplot[newdark, very thick, dotted] coordinates {(-1, 9) (1, 9)};
-    \addlegendentry{Midpoint average $\frac{1}{2}(r(q+u)+r(q-u)) = r(q) - 1$}
-
-    \addplot[only marks, mark=*, mark size=2.6pt, inkblue] coordinates {(-2, 6) (-1, 9) (0, 10) (1, 9) (2, 6)};
-
-    \draw[newdark, very thick, <->] (axis cs:0, 9.04) -- (axis cs:0, 9.96);
-    \node[anchor=west, align=left, font=\fontsize{5.6}{6.5}\selectfont\bfseries, text=newdark, fill=white, fill opacity=0.96, text opacity=1, draw=newdark!70, inner sep=2.0pt] (gapbox) at (axis cs:0.55, 11.45) {Strict concavity gap $= 1$:\\$r(q) = 1 + \frac{r(q+u)+r(q-u)}{2}$\\$\implies$ safe exit margin $\ge \varepsilon/2$};
-    \draw[newdark, thick, ->] (gapbox.west) -- (axis cs:0.18, 9.50);
-
-    \node[anchor=east, align=left, font=\fontsize{5.6}{6.5}\selectfont\bfseries, text=nonred!90!black, fill=white, fill opacity=0.96, text opacity=1, draw=nonred!65, inner sep=2.0pt] (badbox) at (axis cs:-0.75, 11.45) {If both $x \pm u$ miss margin:\\$d_E(x,q) < \varepsilon(r(q) - \frac{1}{2}) < \varepsilon r(q)$\\contradicts $x \in K$};
-    \draw[nonred!90!black, thick, ->] (badbox.east) -- (axis cs:-0.12, 10.48);
+    \fill[excludedfill] (axis cs:1.55,1.55) rectangle (axis cs:12.45,7.45);
+    \addplot[draw=none, fill=openfill, domain=2.734:12.45, samples=160] {2*x/(x-2)} -- (axis cs:12.45,1.55) -- (axis cs:1.55,1.55) -- (axis cs:1.55,7.45) -- cycle;
+    \addplot[bordercurve, very thick, domain=2.734:12.45, samples=160] {2*x/(x-2)};
+    \addplot[only marks, mark=*, mark size=4.8pt, draw=openedge, fill=openedge] coordinates {(2,2) (2,3) (2,4) (2,5) (2,6) (2,7) (3,2) (3,3) (3,4) (3,5) (3,6) (4,2) (4,3) (4,4) (5,2) (5,3) (6,2) (6,3) (7,2) (8,2) (9,2) (10,2) (11,2) (12,2)};
+    \addplot[only marks, mark=*, mark size=2.7pt, draw=priorgreen, fill=priorfill] coordinates {(2,2) (2,3) (2,4) (2,5) (2,6) (2,7) (3,2) (3,3) (3,4) (3,5) (3,6) (4,2) (4,3) (4,4) (5,2) (5,3) (6,2) (6,3) (7,2) (8,2) (9,2) (10,2) (11,2) (12,2)};
+    \addplot[only marks, mark=x, mark size=3.0pt, very thick, draw=excluded] coordinates {(3,7) (4,5) (4,6) (4,7) (5,4) (5,5) (5,6) (5,7) (6,4) (6,5) (6,6) (6,7) (7,3) (7,4) (7,5) (7,6) (7,7) (8,3) (8,4) (8,5) (8,6) (8,7) (9,3) (9,4) (9,5) (9,6) (9,7) (10,3) (10,4) (10,5) (10,6) (10,7) (11,3) (11,4) (11,5) (11,6) (11,7) (12,3) (12,4) (12,5) (12,6) (12,7)};
+    \node[font=\normalsize\bfseries, text=excluded] at (axis cs:8.5,4.5) {not Oka};
+    \node[font=\small, text=bordercurve, anchor=west] at (axis cs:3.02,6.5) {$1/p+1/q=1/2$};
   \end{axis}
 \end{tikzpicture}
-\caption{Overview of the complete Oka classification for compact complex surfaces. \textbf{(a)}~Before-and-after landscape across all five Enriques--Kodaira classes: prior results left general finite punctures, iterated blow-ups, non-section properly elliptic punctures, and general-type Oka-$1$ exclusion open; Theorems~\ref{thm:1}--\ref{thm:4} and Proposition~\ref{prop:gen-type} settle every minimal and non-minimal surface (K\"ahler and non-K\"ahler) completely. \textbf{(b)}~Quantitative slice of the concave lattice barrier $r(i, j) = R - i^2 - j^2$ on the double curve $E$ of a semistable quartic K3 degeneration (Lemma~\ref{lem:barrier}): the strict concavity gap $r(q) - \frac{1}{2}(r(q+u)+r(q-u)) = 1$ guarantees that from every state $x \in K$, at least one of the two ruling moves $x \pm u$ exits strictly inside $K$ with certified extra margin $\ge \varepsilon/2$, preventing error accumulation along doubly infinite symplectic strip chains avoiding arbitrary moving $N$-point puncture sets.}\label{fig:overview}
+
+\vspace{0.1cm}
+
+\begin{tikzpicture}[font=\scriptsize, >=Stealth, trim axis left, trim axis right]
+  \definecolor{newgreen}{HTML}{15803D}\definecolor{newfill}{HTML}{86EFAC}
+  \definecolor{priorgreen}{HTML}{059669}\definecolor{priorfill}{HTML}{D1FAE5}
+  \definecolor{excluded}{HTML}{DC2626}\definecolor{excludedfill}{HTML}{FEE2E2}
+  \definecolor{openfill}{HTML}{E2E8F0}\definecolor{openedge}{HTML}{64748B}\definecolor{openink}{HTML}{4B5563}
+  \definecolor{bordercurve}{HTML}{1D4ED8}
+  \begin{axis}[
+    width=0.92\textwidth, height=5.3cm,
+    title style={font=\footnotesize\bfseries, text=newgreen, yshift=-3pt},
+    title={(b) This paper: still Oka with any finite number of points removed or blown up (green)},
+    xlabel={multiplicity $p$ of the second multiple fiber},
+    ylabel={multiplicity $q$},
+    xmin=1.55, xmax=12.45, ymin=1.55, ymax=7.45,
+    xtick={2,...,12}, ytick={2,...,7},
+    axis lines=left, axis on top, clip=true,
+  ]
+    \fill[excludedfill] (axis cs:1.55,1.55) rectangle (axis cs:12.45,7.45);
+    \addplot[draw=none, fill=newfill, domain=2.734:12.45, samples=160] {2*x/(x-2)} -- (axis cs:12.45,1.55) -- (axis cs:1.55,1.55) -- (axis cs:1.55,7.45) -- cycle;
+    \addplot[bordercurve, very thick, domain=2.734:12.45, samples=160] {2*x/(x-2)};
+    \addplot[only marks, mark=*, mark size=4.8pt, draw=newgreen, fill=newgreen] coordinates {(2,2) (2,3) (2,4) (2,5) (2,6) (2,7) (3,2) (3,3) (3,4) (3,5) (3,6) (4,2) (4,3) (4,4) (5,2) (5,3) (6,2) (6,3) (7,2) (8,2) (9,2) (10,2) (11,2) (12,2)};
+    \addplot[only marks, mark=*, mark size=2.7pt, draw=priorgreen, fill=priorfill] coordinates {(2,2) (2,3) (2,4) (2,5) (2,6) (2,7) (3,2) (3,3) (3,4) (3,5) (3,6) (4,2) (4,3) (4,4) (5,2) (5,3) (6,2) (6,3) (7,2) (8,2) (9,2) (10,2) (11,2) (12,2)};
+    \addplot[only marks, mark=x, mark size=3.0pt, very thick, draw=excluded] coordinates {(3,7) (4,5) (4,6) (4,7) (5,4) (5,5) (5,6) (5,7) (6,4) (6,5) (6,6) (6,7) (7,3) (7,4) (7,5) (7,6) (7,7) (8,3) (8,4) (8,5) (8,6) (8,7) (9,3) (9,4) (9,5) (9,6) (9,7) (10,3) (10,4) (10,5) (10,6) (10,7) (11,3) (11,4) (11,5) (11,6) (11,7) (12,3) (12,4) (12,5) (12,6) (12,7)};
+    \node[font=\normalsize\bfseries, text=excluded] at (axis cs:8.5,4.5) {not Oka};
+    \node[font=\small, text=bordercurve, anchor=west] at (axis cs:3.02,6.5) {$1/p+1/q=1/2$};
+  \end{axis}
+\end{tikzpicture}
+\caption{Minimal elliptic surfaces $S$ over the sphere $\Pone$ with connected fibers and exactly three multiple fibers, of multiplicities $2$, $p$, and $q$. Each mark is one pair $(p, q)$. On and below the blue curve $\chi_{\orb} \ge 0$, and above it $\chi_{\orb} < 0$. \textbf{(a)}~Known before: on and below the curve $S$ itself is Oka (small pale dots; see~\cite{AF25,ADGWX26a} and Remark~\ref{rem:comparisons}), but the answer was open in general once finitely many points are removed or blown up (gray rings). Above the curve $S$ is not Oka~\cite[Theorem~8.5(a) $\Rightarrow$ (b)]{AF25}. \textbf{(b)}~This paper: on and below the curve all these surfaces are Oka, too (green rings; Theorems~\ref{thm:1} and~\ref{thm:2}). Table~\ref{tab:classification} gives the answer for all classes of compact complex surfaces.}\label{fig:overview}
 \end{figure}
 
 \begin{table}[t!]
@@ -258,7 +162,7 @@ The classification of compact Oka complex surfaces has stood as a central test c
 \textbf{Kodaira dim.} & \textbf{Minimal model $S_0$} & \textbf{Oka / Oka-$1$} & \textbf{$S \setminus F$ \& iterated blow-ups; K\"ahler specialness \& $\pi_1$} & \textbf{Main source} \\
 \midrule
 $\kappa = -\infty$, K\"ahler ($b_1$ even) &
-Rational ($\Ptwo, \Sigma_d$) or ruled over elliptic $E$ ($b_1 \in \{0, 2\}$) &
+Rational ($\Ptwo$, $\Sigma_d$ with $d \neq 1$) or ruled over elliptic $E$ ($b_1 \in \{0, 2\}$) &
 \textbf{YES / YES} &
 All $S \setminus F$ \& iterated blow-ups Oka; special; $\pi_1 \in \{1, \Z^2\}$ virtually abelian &
 Props.~\ref{prop:rational}--\ref{prop:ell-ruled}, Thms.~\ref{thm:2}--\ref{thm:4} \\
@@ -320,7 +224,7 @@ We resolve all four problems completely (Figure~\ref{fig:overview} and Table~\re
 
 \needspace{5\baselineskip}
 \begin{maintheorem}[Special Elliptic Surfaces and Their Finite Punctures]\label{thm:1}
-Let $\pi : S \to C$ be a connected minimal compact complex elliptic surface (of any Kodaira dimension $\kappa(S) \le 1$, algebraic or non-algebraic, with or without a holomorphic section, and with arbitrary Kodaira singular fibers) over a smooth compact Riemann surface $C$. Let $\Delta = \sum_{s \in C} (1 - 1/m_s) s$ be its Campana orbifold divisor, where $m_s \ge 1$ is the multiplicity of the fiber over $s$, and suppose
+Let $\pi : S \to C$ be a connected minimal compact complex elliptic surface with connected fibers (of any Kodaira dimension $\kappa(S) \le 1$, algebraic or non-algebraic, with or without a holomorphic section, and with arbitrary Kodaira singular fibers) over a smooth compact Riemann surface $C$. Let $\Delta = \sum_{s \in C} (1 - 1/m_s) s$ be its Campana orbifold divisor, where $m_s \ge 1$ is the multiplicity of the fiber over $s$, and suppose
 \[
 \chi_{\orb}(C, \Delta) = 2 - 2g(C) - \sum_{s \in C} \left(1 - \frac{1}{m_s}\right) \ge 0.
 \]
@@ -339,9 +243,9 @@ Let $S$ be a connected compact complex surface (not necessarily minimal or K\"ah
 
 \needspace{5\baselineskip}
 \begin{maintheorem}[Complete Enriques--Kodaira Oka Classification and All-Surface Oka-$1$ Equivalence]\label{thm:3}
-Let $S$ be a connected compact complex surface with minimal model $S_0$. Then $S$ is Oka if and only if $S$ is Oka-$1$, if and only if $S_0$ belongs to one of the following classes:
+Let $S$ be a connected compact complex surface, and let $S_0$ be a minimal model of $S$. Then $S$ is Oka if and only if $S$ is Oka-$1$, if and only if $S_0$ belongs to one of the following classes:
 \begin{enumerate}
-\item $\kappa(S) = -\infty$, algebraic/K\"ahler: $S_0$ is rational ($\Ptwo$ or a Hirzebruch surface $\Sigma_d$) or geometrically ruled over an elliptic curve (equivalently, $b_1(S) \in \{0, 2\}$).
+\item $\kappa(S) = -\infty$, algebraic/K\"ahler: $S_0$ is rational ($\Ptwo$ or a Hirzebruch surface $\Sigma_d$, $d \ge 0$, $d \neq 1$) or geometrically ruled over an elliptic curve (equivalently, $b_1(S) \in \{0, 2\}$).
 \item $\kappa(S) = -\infty$, class~VII ($b_1(S) = 1$, non-K\"ahler): $S_0$ is a Hopf surface ($b_2(S_0) = 0$) or a minimal Enoki surface ($b_2(S_0) > 0$).
 \item $\kappa(S) = 0$ (all K\"ahler and non-K\"ahler): $S_0$ is a complex $2$-torus, a bielliptic surface, a primary or secondary Kodaira surface, a complex K3 surface (projective or non-projective), or an Enriques surface.
 \item $\kappa(S) = 1$ (properly elliptic, K\"ahler or non-K\"ahler): the canonical elliptic fibration $\pi : S_0 \to C$ has $\chi_{\orb}(C, \Delta) \ge 0$, i.e., either $C$ is an elliptic curve with no multiple fibers, or $C \cong \Pone$ with multiple-fiber signature among $\emptyset$, $(m, m)$, $(2, 2, n)$, $(2, 3, 3)$, $(2, 3, 4)$, $(2, 3, 5)$, $(2, 3, 6)$, $(2, 4, 4)$, $(3, 3, 3)$, $(2, 2, 2, 2)$, $(m)$ ($m \ge 2$), or $(m_1, m_2)$ ($2 \le m_1 < m_2$).
@@ -427,10 +331,10 @@ which is invertible because $h(z_0) \neq 0$ and $d\Phi_{(z_0, w_0)}$ is invertib
 
 \section{Special Properly Elliptic Surfaces and Their Finite Punctures}\label{sec:elliptic}
 
-Let $\pi : S \to C$ be a connected minimal compact complex elliptic surface over a smooth compact Riemann surface $C$. For each $s \in C$, let $m_s \ge 1$ be the greatest common divisor of the multiplicities of the irreducible components of the scheme-theoretic fiber $\pi^*(s)$. By Kodaira's classification of fibers of relatively minimal elliptic surfaces~\cite[Chapter~V, Section~7, Table~3]{BHPV04}, every fiber with $m_s \ge 2$ is of type ${}_{m_s} I_b$ ($b \ge 0$), whose irreducible components all carry the same multiplicity $m_s$.
+Let $\pi : S \to C$ be a connected minimal compact complex elliptic surface with connected fibers over a smooth compact Riemann surface $C$. For each $s \in C$, let $m_s \ge 1$ be the greatest common divisor of the multiplicities of the irreducible components of the scheme-theoretic fiber $\pi^*(s)$. By Kodaira's classification of fibers of relatively minimal elliptic surfaces~\cite[Chapter~V, Section~7, Table~3]{BHPV04}, every fiber with $m_s \ge 2$ is of type ${}_{m_s} I_b$ ($b \ge 0$), whose irreducible components all carry the same multiplicity $m_s$.
 
 \begin{lemma}[Unramified Orbifold Base Change]\label{lem:orbifold-base-change}
-Let $\pi : S \to C$ be a connected relatively minimal compact elliptic surface, and let $r_0 : C' \to C$ be a finite branched holomorphic covering from a smooth connected compact Riemann surface $C'$ whose ramification index at every point $c' \in r_0^{-1}(s)$ equals $m_s$ (in particular $1$ over non-multiple fibers). Let $S'$ be the normalization of the fiber product $S \times_C C'$, with induced morphisms $p : S' \to S$ and $\pi' : S' \to C'$. Then:
+Let $\pi : S \to C$ be a connected relatively minimal compact elliptic surface with connected fibers, and let $r_0 : C' \to C$ be a finite branched holomorphic covering from a smooth connected compact Riemann surface $C'$ whose ramification index at every point $c' \in r_0^{-1}(s)$ equals $m_s$ (in particular $1$ over non-multiple fibers). Let $S'$ be the normalization of the fiber product $S \times_C C'$, with induced morphisms $p : S' \to S$ and $\pi' : S' \to C'$. Then:
 \begin{enumerate}
 \item $S'$ is a connected smooth compact complex surface and $p : S' \to S$ is a finite unramified holomorphic covering map;
 \item $\pi' : S' \to C'$ is a relatively minimal elliptic surface with connected fibers and no multiple fibers.
@@ -610,7 +514,7 @@ has the following property: for every $x \in K$ and every $e \in \{u, v\}$, at l
 \end{lemma}
 
 \begin{proof}
-If $P_0 = \emptyset$, take $D = \emptyset$. Otherwise partition $P_0$ into cosets of the free rank-$2$ subgroup $\Z u + \Z v \subset E$. In each represented coset, choose an origin $q_0$ and include in $D$ a finite integer rectangle $\{q_0 + i u + j v : |i| \le I,\, |j| \le J\}$ containing all points of $P_0$ in that coset. Since $u, v$ are $\Z$-independent in $E$, the lattice coordinates $(i, j)$ of each $q \in D$ within its coset are unique. Set $r(q) := R - i^2 - j^2$, choosing a single integer $R$ large enough that $r(q) \ge 2$ for all $q \in D$. Whenever $q + e$ and $q - e$ both belong to $D$ for some $e \in \{u, v\}$, they lie in the same coset and rectangle, so $q$ also lies in that rectangle and satisfies the strict concavity identity (Figure~\ref{fig:overview}(b))
+If $P_0 = \emptyset$, take $D = \emptyset$. Otherwise partition $P_0$ into cosets of the free rank-$2$ subgroup $\Z u + \Z v \subset E$. In each represented coset, choose an origin $q_0$ and include in $D$ a finite integer rectangle $\{q_0 + i u + j v : |i| \le I,\, |j| \le J\}$ containing all points of $P_0$ in that coset. Since $u, v$ are $\Z$-independent in $E$, the lattice coordinates $(i, j)$ of each $q \in D$ within its coset are unique. Set $r(q) := R - i^2 - j^2$, choosing a single integer $R$ large enough that $r(q) \ge 2$ for all $q \in D$. Whenever $q + e$ and $q - e$ both belong to $D$ for some $e \in \{u, v\}$, they lie in the same coset and rectangle, so $q$ also lies in that rectangle and satisfies the strict concavity identity (Figure~\ref{fig:barrier})
 \[
 r(q) = 1 + \frac{r(q + e) + r(q - e)}{2}.
 \]
@@ -625,6 +529,55 @@ d_E(x, q) < \varepsilon\bigl(\min(r(q + e), r(q - e)) + 1/2\bigr) \le \varepsilo
 \]
 contradicting $x \in K$.
 \end{proof}
+
+\begin{figure}[t!]
+\centering
+\begin{tikzpicture}[font=\scriptsize, >=Stealth]
+  \definecolor{newdark}{RGB}{18,104,58}
+  \definecolor{priorpale}{RGB}{198,234,208}
+  \definecolor{inkblue}{RGB}{24,78,150}
+  \definecolor{nonred}{RGB}{182,36,36}
+  \definecolor{softred}{RGB}{252,226,226}
+
+  \begin{axis}[
+    width=0.86\textwidth,
+    height=4.5cm,
+    title style={font=\footnotesize\bfseries, align=center, yshift=5pt},
+    title={Concave lattice barrier: $r(i, j) = R - i^2 - j^2$ ($R = 10$)},
+    xlabel={Lattice shift coordinate $i$ along ruling step $u \in E$ (fixed $j = 0$ slice through coset center $q_0$)},
+    ylabel={Hole radius factor $r(i, 0)$},
+    xmin=-2.55, xmax=2.55,
+    ymin=1.6, ymax=12.8,
+    xtick={-2, -1, 0, 1, 2},
+    xticklabels={$q_0-2u$, $q_0-u$, $q_0$, $q_0+u$, $q_0+2u$},
+    ytick={2, 4, 6, 8, 10, 12},
+    grid=both,
+    grid style={black!10, thin},
+    axis lines=left,
+    legend style={at={(0.50, 0.03)}, anchor=south, font=\fontsize{5.9}{6.8}\selectfont, fill=white, draw=black!30, inner sep=2.2pt},
+    legend cell align=left,
+  ]
+    \addplot[inkblue, very thick, domain=-2.2:2.2, samples=80] {10 - x^2};
+    \addlegendentry{Hole radius $r(q_0 + iu) = R - i^2$}
+
+    \addplot[nonred, thick, dashed, domain=-2.2:2.2, samples=80] {10.5 - x^2};
+    \addlegendentry{Padded exclusion $r(q) + 1/2$}
+
+    \addplot[newdark, very thick, dotted] coordinates {(-1, 9) (1, 9)};
+    \addlegendentry{Midpoint average $\frac{1}{2}(r(q+u)+r(q-u)) = r(q) - 1$}
+
+    \addplot[only marks, mark=*, mark size=2.6pt, inkblue] coordinates {(-2, 6) (-1, 9) (0, 10) (1, 9) (2, 6)};
+
+    \draw[newdark, very thick, <->] (axis cs:0, 9.04) -- (axis cs:0, 9.96);
+    \node[anchor=west, align=left, font=\fontsize{5.6}{6.5}\selectfont\bfseries, text=newdark, fill=white, fill opacity=0.96, text opacity=1, draw=newdark!70, inner sep=2.0pt] (gapbox) at (axis cs:0.55, 11.45) {Strict concavity gap $= 1$:\\$r(q) = 1 + \frac{r(q+u)+r(q-u)}{2}$\\$\implies$ safe exit margin $\ge \varepsilon/2$};
+    \draw[newdark, thick, ->] (gapbox.west) -- (axis cs:0.18, 9.50);
+
+    \node[anchor=east, align=left, font=\fontsize{5.6}{6.5}\selectfont\bfseries, text=nonred!90!black, fill=white, fill opacity=0.96, text opacity=1, draw=nonred!65, inner sep=2.0pt] (badbox) at (axis cs:-0.75, 11.45) {If both $x \pm u$ miss margin:\\$d_E(x,q) < \varepsilon(r(q) - \frac{1}{2}) < \varepsilon r(q)$\\contradicts $x \in K$};
+    \draw[nonred!90!black, thick, ->] (badbox.east) -- (axis cs:-0.12, 10.48);
+  \end{axis}
+\end{tikzpicture}
+\caption{Slice of the concave lattice barrier $r(i, j) = R - i^2 - j^2$ on the double curve $E$ of a semistable quartic K3 degeneration (Lemma~\ref{lem:barrier}): the strict concavity gap $r(q) - \frac{1}{2}(r(q+u)+r(q-u)) = 1$ guarantees that from every state $x \in K$, at least one of the two ruling moves $x \pm u$ exits strictly inside $K$ with certified extra margin $\ge \varepsilon/2$, preventing error accumulation along doubly infinite symplectic strip chains avoiding arbitrary moving $N$-point puncture sets.}\label{fig:barrier}
+\end{figure}
 
 Fix a limiting $N$-tuple $F_0$ on the central fiber $S^+ \cup_E S^-$. On each component $S^\pm$, mark on $E$ all endpoints of excluded ruling levels and all endpoints of ruling fibers meeting $F_0 \cap S^\pm$; also mark $F_0 \cap E$. Enter all marks in \emph{both} state coordinates ($p$ and $c - p$) to form the finite set $P_0 \subset E$, and apply Lemma~\ref{lem:barrier} to obtain $D$ and $K$. Because both physical entry points $x$ (when entering $S^+$) and $c - x$ (when entering $S^-$) are unmarked whenever $x \in K$, every state $x \in K$ admits two regular ruling fibers on the corresponding component whose compact central fibers avoid $F_0$, and Lemma~\ref{lem:barrier} selects one whose exit lies inside $K$ with extra margin $\varepsilon/2$ (and placing all marks in both $p$ and $c - p$ ensures the identical continuation property in both forward and backward orientations).
 
@@ -716,9 +669,9 @@ Let $S$ be any compact complex surface bimeromorphic to $S_0$; since $S_0$ is th
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:3}]
-By Theorem~\ref{thm:2}(3), $S$ is Oka if and only if its minimal model $S_0$ is Oka; moreover, every Oka manifold is Oka-$1$~\cite[Section~1]{AF25}. We exhaust the Enriques--Kodaira classification of minimal connected compact complex surfaces~\cite[Chapter~VI, Table~10]{BHPV04}, simultaneously proving that every non-Oka surface (minimal or blown up) also fails to be Oka-$1$:
+By Theorem~\ref{thm:2}(3), $S$ is Oka if and only if the given minimal model $S_0$ is Oka; moreover, every Oka manifold is Oka-$1$~\cite[Section~1]{AF25}. We exhaust the Enriques--Kodaira classification of minimal connected compact complex surfaces~\cite[Chapter~VI, Table~10]{BHPV04}, simultaneously proving that every non-Oka surface (minimal or blown up) also fails to be Oka-$1$:
 \begin{itemize}
-\item \textbf{$\kappa(S_0) = -\infty$, $b_1(S_0)$ even (rational and ruled):} $S_0$ is either $\Ptwo$ (homogeneous, hence Oka) or a $\Pone$-bundle over a smooth compact curve $C$ with $2g(C) = b_1(S_0)$. For $g(C) \le 1$, $S_0$ is a $\Pone$-bundle over an Oka base, hence Oka~\cite[Theorem~5.6.5]{For17}. For $g(C) \ge 2$, choose a contraction $\sigma : S \to S_0'$ of $S$ onto its own minimal model $S_0'$ (with exceptional locus $E_\sigma$); since $\kappa(S_0') = \kappa(S) = -\infty$ and $b_1(S_0') = b_1(S) = 2g(C) \ge 4$, $S_0'$ is a $\Pone$-bundle over a smooth curve $C'$ of genus $g(C') = g(C) \ge 2$, yielding a surjective holomorphic map $S \to S_0' \to C'$. Choosing $x \in S \setminus E_\sigma$ and $v \in T_x S$ not tangent to the fiber shows via~\cite[Definition~1.1]{AF25} and Liouville's theorem on the universal cover $\Ddisc$ of $C'$ that $S$ is not Oka-$1$ (and hence not Oka).
+\item \textbf{$\kappa(S_0) = -\infty$, $b_1(S_0)$ even (rational and ruled):} $S_0$ is either $\Ptwo$ (homogeneous, hence Oka) or a $\Pone$-bundle over a smooth compact curve $C$ with $2g(C) = b_1(S_0)$. For $g(C) \le 1$, $S_0$ is a $\Pone$-bundle over an Oka base, hence Oka~\cite[Theorem~5.6.5]{For17}. For $g(C) \ge 2$, choose a contraction $\sigma : S \to S_0'$ of $S$ onto a minimal model $S_0'$ (with exceptional locus $E_\sigma$); since $\kappa(S_0') = \kappa(S) = -\infty$ and $b_1(S_0') = b_1(S) = 2g(C) \ge 4$, $S_0'$ is a $\Pone$-bundle over a smooth curve $C'$ of genus $g(C') = g(C) \ge 2$, yielding a surjective holomorphic map $S \to S_0' \to C'$. Choosing $x \in S \setminus E_\sigma$ and $v \in T_x S$ not tangent to the fiber shows via~\cite[Definition~1.1]{AF25} and Liouville's theorem on the universal cover $\Ddisc$ of $C'$ that $S$ is not Oka-$1$ (and hence not Oka).
 \item \textbf{$\kappa(S_0) = -\infty$, $b_1(S_0) = 1$ (minimal class~VII):} By the Global Spherical Shell theorem~\cite[Theorem~1.1]{GSS26} for $b_2 > 0$ and the $b_2 = 0$ classification into Hopf and Inoue surfaces (recalled in~\cite[Section~1]{GSS26} and~\cite[Chapter~VI, Table~10]{BHPV04}), every minimal class~VII surface is a Hopf, Inoue, Enoki, Inoue--Hirzebruch, or intermediate Kato surface. By~\cite[Theorem~4 and Section~4]{FL14} and~\cite[Corollary~10.2]{K3Oka26}, minimal Hopf and minimal Enoki surfaces are Oka, whereas by~\cite[Theorem~8.1]{AF25} every Inoue, Inoue--Hirzebruch, or intermediate Kato surface---minimal or blown up---is not strongly Liouville and hence is neither Oka nor Oka-$1$.
 \item \textbf{$\kappa(S_0) = 0$:} Every minimal surface of Kodaira dimension~$0$---complex $2$-torus, bielliptic surface, primary or secondary Kodaira surface, complex K3 surface, or Enriques surface---is Oka by~\cite[Theorem~1.1 and Corollary~10.2]{K3Oka26}.
 \item \textbf{$\kappa(S_0) = 1$ (properly elliptic):} The canonical elliptic fibration $\pi : S_0 \to C$ satisfies $\chi_{\orb}(C, \Delta) \ge 0$ precisely in the enumerated spherical, Euclidean, teardrop, and spindle signatures (since $1 - 1/m_s \ge 1/2$ forces $g(C) \le 1$, $r = 0$ when $g(C) = 1$, and $\sum_s (1 - 1/m_s) \le 2$ when $g(C) = 0$). Every such surface is Oka by Theorem~\ref{thm:1}, while every surface bimeromorphic to a surface with $\chi_{\orb}(C, \Delta) < 0$ is neither Oka nor Oka-$1$ by Lemma~\ref{lem:hyperbolic-elliptic}.
@@ -807,7 +760,15 @@ If $X$ were Oka-$1$, then by Alarc\'on--Forstneri\v{c}~\cite[Definition~1.1]{AF2
 \end{itemize}
 This completes the proof of Part~(1).
 
-\textbf{Part (2): Smooth diffeomorphism invariance and deformation invariance for compact K\"ahler surfaces.} Let $S_1$ and $S_2$ be diffeomorphic connected compact K\"ahler surfaces. Then $\pi_1(S_1) \cong \pi_1(S_2)$ as topological invariants, and $\kappa(S_1) = \kappa(S_2)$ by the smooth invariance of Kodaira dimension proved by Friedman and Qin~\cite[Corollary~0.3]{FQ95}. By Part~(1), $S_j$ is Oka if and only if $\kappa(S_j) \le 1$ and $\pi_1(S_j)$ is virtually abelian; hence $S_1$ is Oka if and only if $S_2$ is Oka (Figure~\ref{fig:kahler-cycle}(b)).
+\textbf{Part (2): Smooth diffeomorphism invariance and deformation invariance for compact K\"ahler surfaces.} Let $S_1$ and $S_2$ be diffeomorphic connected compact K\"ahler surfaces. Then $\pi_1(S_1) \cong \pi_1(S_2)$ as topological invariants. Suppose first that the diffeomorphism preserves the complex orientations. Then $\kappa(S_1) = \kappa(S_2)$ by the smooth invariance of Kodaira dimension proved by Friedman and Qin~\cite[Corollary~0.3]{FQ95}. By Part~(1), $S_j$ is Oka if and only if $\kappa(S_j) \le 1$ and $\pi_1(S_j)$ is virtually abelian; hence $S_1$ is Oka if and only if $S_2$ is Oka (Figure~\ref{fig:kahler-cycle}(b)).
+
+Suppose now that the diffeomorphism reverses the complex orientations. By symmetry, it suffices to show that if $S_1$ is Oka, then so is $S_2$. By Part~(1), $\kappa(S_1) \le 1$ and $\pi_1(S_2) \cong \pi_1(S_1)$ is virtually abelian, so we only have to exclude $\kappa(S_2) = 2$. Assume $\kappa(S_2) = 2$. Let $e$ be the common Euler number and $\sigma$ the signature of $S_1$ in its complex orientation; then $S_2$ has signature $-\sigma$ and $c_1^2(S_2) = 2e - 3\sigma$. The minimal model of $S_2$ satisfies $0 < c_1^2 \le 3c_2$ by the Bogomolov--Miyaoka--Yau inequality~\cite[Chapter~VII, Section~4]{BHPV04}, and each point blow-up lowers $c_1^2$ by~$1$ and raises $c_2$ by~$1$. Hence $e > 0$ and $2e - 3\sigma \le 3e$, that is, $\sigma \ge -e/3$.
+\begin{itemize}
+\item If $\kappa(S_1) \in \{0, 1\}$, then $S_1$ is a $k$-fold blow-up of a minimal surface with $c_1^2 = 0$ and $c_2 = 12a \ge 0$, where $a \in \Z$ by Noether's formula. So $e = 12a + k$ and $\sigma = -8a - k$, and $\sigma \ge -e/3$ forces $a = k = 0$, contradicting $e > 0$.
+\item If $S_1$ is a $k$-fold blow-up of a ruled surface over an elliptic curve, then $e = k$ and $\sigma = -k$, so again $k = 0$, contradicting $e > 0$.
+\item By Theorem~\ref{thm:3}, the only other possibility is that $S_1$ is rational. Then $S_1$ is simply connected, $e = 3 + k$, and $\sigma = 1 - k$ with $k := b_2^-(S_1)$, and $\sigma \ge -e/3$ gives $k \le 3$. Moreover, $k = b_2^+(S_2) = 1 + 2p_g(S_2)$ is odd. If $k = 1$, then $S_1$ is a Hirzebruch surface, hence diffeomorphic to $S^2 \times S^2$ or $\Ptwo \# \overline{\Ptwo}$. Both have orientation-reversing self-diffeomorphisms, so $S_1$ and $S_2$ are also diffeomorphic by an orientation-preserving map, and $\kappa(S_2) = \kappa(S_1) = -\infty$ by the first case, a contradiction. If $k = 3$, then $c_1^2(S_2) = 18 = 3c_2(S_2)$. So $S_2$ is minimal, its canonical bundle is ample by Miyaoka~\cite{Miy84}, and $S_2$ is a compact quotient of the unit ball in $\C^2$ by Yau~\cite{Yau77}. Its fundamental group is then infinite, contradicting $\pi_1(S_2) \cong \pi_1(S_1) = \{1\}$.
+\end{itemize}
+Hence $\kappa(S_2) \le 1$, and $S_2$ is Oka by Part~(1).
 
 For any proper holomorphic submersion $\pi : \mathcal{X} \to B$ over a connected complex manifold $B$ whose fibers $X_b = \pi^{-1}(b)$ are connected compact K\"ahler surfaces, Ehresmann's fibration theorem implies that all fibers $X_b$ ($b \in B$) are diffeomorphic. Consequently, $X_{b_0}$ is Oka if and only if every fiber $X_b$ ($b \in B$) is Oka.
 \end{proof}
@@ -846,11 +807,12 @@ In Kodaira's fiberwise exponential exact sequence
 \]
 the line bundle $\Lie \mathcal{G}^0$ over the contractible Stein manifold $\C$ is trivial and $H^1(\C, \Oc_{\C}) = 0$ by Cartan's Theorem~B, so $H^1(\C, \Oc(\mathcal{G}^0)) \hookrightarrow H^2(\C, \mathcal{L})$. Letting $j : V := \C \setminus \Sigma \hookrightarrow \C$ and $i : \Sigma \hookrightarrow \C$ be the inclusions and $\Lambda := \mathcal{L}|_V$ the rank-$2$ period local system, the injection $j_! \Lambda \hookrightarrow \mathcal{L}$ has cokernel supported on the discrete set $\Sigma$, so $H^2(\C, \mathcal{L}) \cong H^2(\C, j_! \Lambda)$. Choose pairwise disjoint open discs $D_a \subset \C$ around $a \in \Sigma$ with pairwise disjoint closures and set $D_a^* := D_a \setminus \{a\}$. In the exact triangle $j_! \Lambda \to Rj_* \Lambda \to i_* i^* Rj_* \Lambda$, the morphism $Rj_* \Lambda \to i_* i^* Rj_* \Lambda$ induces an isomorphism on hypercohomology over each open disc $D_a$ by radial homotopy of $D_a^*$ to arbitrarily small punctured discs around $a$, so $H^q(D_a, j_! \Lambda) = 0$ for all $q \ge 0$. On $V$, $H^2(V, \Lambda) = 0$ because $V$ has the homotopy type of a one-dimensional CW complex, and exhausting $\C$ by concentric discs shows that $\pi_1(V)$ is freely generated by based meridians $\gamma_a$ ($a \in \Sigma$), so arbitrary cocycle values on the generators yield surjectivity of $H^1(V, \Lambda) \to \prod_{a \in \Sigma} H^1(D_a^*, \Lambda)$. Mayer--Vietoris for the open cover $\C = V \cup \bigsqcup_{a \in \Sigma} D_a$ then gives $H^2(\C, j_! \Lambda) = 0$, whence $H^1(\C, \Oc(\mathcal{G}^0)) = 0$ and $\widetilde{U}$ admits a global holomorphic section $\sigma : \C \to \widetilde{U}$.
 
+\raggedbottom
 \subsection{Self-contained monodromy proof of virtual abelianness of \texorpdfstring{$\pi_1(S_0)$}{pi\_1(S\_0)} for \texorpdfstring{$\kappa = 1$}{kappa = 1}}\label{app:monodromy}
 
 Let $\pi : S_0 \to C$ be the canonical elliptic fibration of a minimal compact K\"ahler surface $S_0$ with $\kappa(S_0) = 1$ and orbifold base $(C, \Delta)$.
 
-First recall the orbifold fundamental-group exact sequence for any minimal elliptic surface $\pi' : S_0' \to C'$ with singular or multiple locus $\Sigma \subset C'$: deleting $\Sigma$ and its fibers leaves a smooth proper torus bundle with exact homotopy sequence $\pi_1(F) \to \pi_1(S_0' \setminus \pi'^{-1}(\Sigma)) \to \pi_1(C' \setminus \Sigma) \to 1$. Restoring the deleted fibers quotients $\pi_1(S_0' \setminus \pi'^{-1}(\Sigma))$ by the normal closure of small meridians around the smooth loci of the fiber irreducible components (by transversality away from the finitely many singular points). Modulo the image of $\pi_1(F)$, a meridian around a component of multiplicity $a$ over $p \in \Sigma$ maps to a conjugate of the $a$-th power of the base meridian $\gamma_p \in \pi_1(C' \setminus \Sigma)$, so the induced quotient of $\pi_1(C' \setminus \Sigma)$ is precisely $\pi_1^{\orb}(C', \Delta')$ (with the gcd multiplicities $m_p'$) and we obtain the exact sequence
+First recall the orbifold fundamental-group exact sequence for any minimal elliptic surface $\pi' : S_0' \to C'$ with connected fibers and with singular or multiple locus $\Sigma \subset C'$: deleting $\Sigma$ and its fibers leaves a smooth proper torus bundle with exact homotopy sequence $\pi_1(F) \to \pi_1(S_0' \setminus \pi'^{-1}(\Sigma)) \to \pi_1(C' \setminus \Sigma) \to 1$. Restoring the deleted fibers quotients $\pi_1(S_0' \setminus \pi'^{-1}(\Sigma))$ by the normal closure of small meridians around the smooth loci of the fiber irreducible components (by transversality away from the finitely many singular points). Modulo the image of $\pi_1(F)$, a meridian around a component of multiplicity $a$ over $p \in \Sigma$ maps to a conjugate of the $a$-th power of the base meridian $\gamma_p \in \pi_1(C' \setminus \Sigma)$, so the induced quotient of $\pi_1(C' \setminus \Sigma)$ is precisely $\pi_1^{\orb}(C', \Delta')$ (with the gcd multiplicities $m_p'$) and we obtain the exact sequence
 \[
 \pi_1(F) \longrightarrow \pi_1(S_0') \longrightarrow \pi_1^{\orb}(C', \Delta') \longrightarrow 1.
 \]
@@ -878,7 +840,7 @@ Math.\ Z.\ \textbf{311} (2025), no.~2, Paper No.~33, 34~pp., \href{https://doi.o
 \bibitem{ADGWX26a}
 S.~An, Y.-H.~Du, B.~Guo, P.-C.~Wang, and S.-Y.~Xie,
 \emph{Local characterizations of Oka manifolds},
-preprint (2026), \href{https://arxiv.org/abs/2610.10475}{arXiv:2610.10475}.
+preprint (2026), \href{https://arxiv.org/abs/2610.10475v4}{arXiv:2610.10475v4}.
 
 \bibitem{ADGWX26b}
 S.~An, Y.-H.~Du, B.~Guo, P.-C.~Wang, and S.-Y.~Xie,
@@ -960,6 +922,11 @@ Y.~Kusakabe,
 \emph{Oka complements of countable sets and non-elliptic Oka manifolds},
 Proc.\ Amer.\ Math.\ Soc.\ \textbf{148} (2020), no.~3, 1233--1238, \href{https://doi.org/10.1090/proc/14832}{doi:10.1090/proc/14832} and \href{https://arxiv.org/abs/1907.12024}{arXiv:1907.12024}.
 
+\bibitem{Miy84}
+Y.~Miyaoka,
+\emph{The maximal number of quotient singularities on surfaces with given numerical invariants},
+Math.\ Ann.\ \textbf{268} (1984), no.~2, 159--171, \href{https://doi.org/10.1007/BF01456083}{doi:10.1007/BF01456083}.
+
 \bibitem{K3Oka26}
 OpenAI,
 \emph{Every complex K3 surface is Oka},
@@ -984,6 +951,11 @@ W.~Rudin,
 A.~Teleman,
 \emph{Instantons and curves on class $\mathrm{VII}$ surfaces},
 Ann.\ of Math.\ (2) \textbf{172} (2010), no.~3, 1749--1804, \href{https://doi.org/10.4007/annals.2010.172.1749}{doi:10.4007/annals.2010.172.1749}.
+
+\bibitem{Yau77}
+S.-T.~Yau,
+\emph{Calabi's conjecture and some new results in algebraic geometry},
+Proc.\ Nat.\ Acad.\ Sci.\ U.S.A.\ \textbf{74} (1977), no.~5, 1798--1799, \href{https://doi.org/10.1073/pnas.74.5.1798}{doi:10.1073/pnas.74.5.1798}.
 
 \end{thebibliography}
 \endgroup
